@@ -43,6 +43,8 @@ This project describes a simple prototype to
 * calculate and display the actual risk category derived from the measurement and to
 * upload the collected data to an IoT cloud platform (e.g., ThingSpeak or Ubidots) either via Wi-Fi or LoRaWAN.
 
+Cheap devices based on this prototype, enhanced by appropriate casing, a battery and solar powered, could be placed at public places (e.g. cities, hotels, beaches) to inform people of the local risk of UV radiation exposure and to collect more data for web based public warning systems and/or environmental research.
+
 ## Bill of materials
 
 ### Hardware
@@ -487,45 +489,50 @@ The decoder function matching the encoding implemented
 in _Telemetry_LoRaWAN_Helium.ino_ can be defined as follows:
 
 ```
-function Decoder(bytes, port, uplink\_info) {\
-/\*\
-The uplink\_info variable is an OPTIONAL third parameter that provides
-the following:\
-uplink\_info = {\
-type: "join",\
-uuid: &lt;UUIDv4&gt;,\
-id: &lt;device id&gt;,\
-name: &lt;device name&gt;,\
-dev\_eui: &lt;dev\_eui&gt;,\
-app\_eui: &lt;app\_eui&gt;,\
-metadata: {...},\
-fcnt: &lt;integer&gt;,\
-reported\_at: &lt;timestamp&gt;,\
-port: &lt;integer&gt;,\
-devaddr: &lt;devaddr&gt;,\
-hotspots: {...},\
-hold\_time: &lt;integer&gt;\
-}\
-\*/\
-var decoded = {};\
-function to\_int(bytes) {\
-value = bytes\[0\] \* 256 + bytes\[1\];\
-if (value &gt;= 32768) {\
-value = 32768 - value;\
-}\
-return value;\
-}\
-function to\_float(bytes) {\
-value = to\_int(bytes) / 100.0;\
-return value;\
-}\
-if (uplink\_info && port == 8) {\
-decoded.temperature = to\_float(bytes.slice(0, 2));\
-decoded.humidity = to\_float(bytes.slice(2, 4));\
-decoded.uv = to\_int(bytes.slice(4, 6));\
-decoded.index = to\_int(bytes.slice(6, 8));\
-}\
-return decoded;\
+function Decoder(bytes, port, uplink_info) {
+    /*
+      The uplink_info variable is an OPTIONAL third parameter that provides the following:
+    
+      uplink_info = {
+        type: "join",
+        uuid: <UUIDv4>,
+        id: <device id>,
+        name: <device name>,
+        dev_eui: <dev_eui>,
+        app_eui: <app_eui>,
+        metadata: {...},
+        fcnt: <integer>,
+        reported_at: <timestamp>,
+        port: <integer>,
+        devaddr: <devaddr>,
+        hotspots: {...},
+        hold_time: <integer>
+      }
+    */
+
+    var decoded = {};
+
+    function to_int(bytes) {
+        value = bytes[0] * 256 + bytes[1];
+        if (value >= 32768) {
+            value = 32768 - value;
+        }
+        return value;
+    }
+
+    function to_float(bytes) {
+        value = to_int(bytes) / 100.0;
+        return value;
+    }
+
+    if (uplink_info && port == 8) {
+        decoded.temperature = to_float(bytes.slice(0, 2));
+        decoded.humidity = to_float(bytes.slice(2, 4));
+        decoded.uv = to_int(bytes.slice(4, 6));
+        decoded.index = to_int(bytes.slice(6, 8));
+    }
+
+    return decoded;
 }
 ```
 
@@ -546,7 +553,7 @@ data from the device
 
 ![Ubidots - Device](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/ubidots_device.png)
 
-can be used in Ubidots to visualize in a dashboard:
+can be used in Ubidots to visualize the sensor readings in a dashboard:
 
 ![Ubidots - Dashboard](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/ubidots_dashboard.png)
 
@@ -570,9 +577,11 @@ The UV index shown on the devices was changing between 3 and 4:
 Test and demo of telemetry option \#2, indoors with an UV lamp (dimmable
 uncovered halogen lamp):
 
-[Video](https://youtu.be/aVpdehw18d0)
+[Test & Demo Video](https://youtu.be/aVpdehw18d0)
 
 ## Power consumption
  * normal operation: 118 mA
  * during transmission (LoRa/Helium): 138 mA
 
+![Test](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/test4.jpg)
+![Test](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/test5.jpg)
