@@ -57,7 +57,7 @@ Cheap devices based on this prototype, enhanced by appropriate casing, a battery
 
 #### Seeed Studio Wio Terminal
 
-![Seeed Studio Wio Terminal](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/wio-terminal.jpg)
+![Seeed Studio Wio Terminal](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/wio-terminal.jpg)
 
 The Wio Terminal is a SAMD51-based microcontroller with Wireless
 Connectivity powered by Realtek RTL8720DN that’s compatible with Arduino
@@ -94,7 +94,7 @@ For more details see the "[Get Started with Wio Terminal"](https://wiki.seeedstu
 
 #### Grove - I2C UV Sensor (VEML6070)
 
-![Grove - I2C UV Sensor(VEML6070)](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/veml6070.jpg)
+![Grove - I2C UV Sensor(VEML6070)](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/veml6070.jpg)
 The Grove - I2C UV Sensor(VEML6070) is an advanced ultraviolet (UV)
 light sensor with I2C protocol interface. Ultraviolet (UV) is
 electromagnetic radiation with a wavelength from 10 nm to 400 nm,
@@ -112,7 +112,7 @@ mobile applications and wearables that measures **humidity, pressure and
 temperature** providing a comprehensive and holistic measurement of the
 environment.
 
-![A BME280 sensor breakout board](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/bme280.jpg)
+![A BME280 sensor breakout board](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/bme280.jpg)
 
 An easy choice for using this sensor with the Wio Terminal would be the
 Grove - Temp&Humi&Barometer Sensor (BME280) (see wiki article "[Grove -
@@ -135,7 +135,7 @@ US915.
 
 The Grove Wio-E5 board is equipped with a Grove connector.
 
-![Grove Wio-E5](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/grove_wio-e5.jpg)
+![Grove Wio-E5](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/grove_wio-e5.jpg)
 
 See the Seed wiki entries for the [Grove
 Wio-E5](https://wiki.seeedstudio.com/Grove_LoRa_E5_New_Version/) board
@@ -235,9 +235,9 @@ For Grove sensor boards, just connect both sensor (via hub) to the Grove
 I2C Port on Wio Terminal, for other sensor boards connect VIN,GND,SCL
 and SDA accordingly:
 
-![Wiring](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/wiring_photo.jpg)
+![Wiring](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/wiring_photo.jpg)
 
-![Wiring](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/wiring_diagramm.png)
+![Wiring](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/wiring_diagramm.png)
 
 ### UV Index & Risk Level
 
@@ -282,7 +282,7 @@ in Africa or North America.
 
 ![UV index scale (source:
 https://www.bfs.de/EN/topics/opt/uv/index/introduction/introduction\_node.html)
-](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/uv-index-en__bfs_de.png)
+](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/uv-index-en__bfs_de.png)
 
 Since deriving the UV index directly from the irradiance measured by the
 sensor requires a quite complex calculation, weighted according to a
@@ -371,7 +371,7 @@ background color accordingly matching the colors of the UV Index scale,
 and the risk category (low, moderate, high, very high and extreme) as
 text.
 
-![GUI Screen](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/screen.JPG)
+![GUI Screen](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/screen.JPG)
 
 ### Telemetry
 
@@ -403,14 +403,14 @@ macros `TELEMETRY` and `TELEMETRY_WIFI_THINGSPEAK` in _WioTerminalUvSmartMe
 
 For more details refer to the source
 file _Telemetry\_WiFi\_ThingSpeak.ino_ in the [code
-section](https://github.com/dxcfl/uv-monitoring_wio-terminal/tree/main/src) and
+section](https://github.com/dxcfl/smart-uv-meter/tree/main/src) and
 the ThingSpeak documentation.
 
 ![ThingSpeak channel
-example](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/thingspeak.png)
+example](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/thingspeak.png)
 
 ![ThingSpeak channel
-settings](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/thingspeak2.png)
+settings](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/thingspeak2.png)
 
 #### Telemetry Option 2: Ubidots via LoRaWAN / Helium
 
@@ -418,10 +418,10 @@ For using LoRa/LoRaWAN connectivity the Wio-E5 board has to be connected
 to the Wio Terminal:
 
 ![Wiring with Wio-E5 for telemetry via
-LoRaWAN](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/wiring_diagramm2.png)
+LoRaWAN](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/wiring_diagramm2.png)
 
 ![Wiring with Wio-E5 for telemetry via
-LoRaWAN](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/wiring_photo2.jpg)
+LoRaWAN](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/wiring_photo2.jpg)
 
 The code in _Telemetry_LoRaWAN_Helium.ino_ is adopted from the
 example/tutorial for sending data obtained from the Wio Terminal Light
@@ -470,7 +470,7 @@ new device has been created -
 accordingly:
 
 ![Helium Console - Add device (example IDs and
-keys)](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/helium_console__new_device.jpg)
+keys)](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/helium_console__new_device.jpg)
 
 ```
 #define Frequency DSKLORAE5_ZONE_EU868
@@ -483,7 +483,7 @@ Device data transmission can be verified using the debug view in the
 Helium Console
 
 ![Helium Console -
-Debug](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/helium_console__debug.png)
+Debug](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/helium_console__debug.png)
 
 The decoder function matching the encoding implemented
 in _Telemetry_LoRaWAN_Helium.ino_ can be defined as follows:
@@ -537,42 +537,42 @@ function Decoder(bytes, port, uplink_info) {
 ```
 
 ![Helium Console -
-Function](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/helium_console__function.png)
+Function](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/helium_console__function.png)
 
 After configuring the integration with the Helium Ubidots plugin
 
 ![Helium Console -
-Integration](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/helium_console__integration.jpg)
+Integration](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/helium_console__integration.jpg)
 
 and creating the flow
 
 ![Helium Console -
-Flow](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/helium_console__flow.jpg)
+Flow](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/helium_console__flow.jpg)
 
 data from the device
 
-![Ubidots - Device](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/ubidots_device.png)
+![Ubidots - Device](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/ubidots_device.png)
 
 can be used in Ubidots to visualize the sensor readings in a dashboard:
 
-![Ubidots - Dashboard](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/ubidots_dashboard.png)
+![Ubidots - Dashboard](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/ubidots_dashboard.png)
 
 # Test & Demo
 
 On a very sunny (and warm) Sunday afternoon tests have been performed
 with the setting RSET = 270 kΩ; IT = 4T.
 
-![Test](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/test1.jpg)
+![Test](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/test1.jpg)
 
 In the browser window the official readings (UV index 3) from a nearby (
 \~ 30 km) weather station published by the "Office for Radiation
 Protection" is shown.
 
-![Test](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/test2.jpg)
+![Test](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/test2.jpg)
 
 The UV index shown on the devices was changing between 3 and 4:
 
-![Test](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/test3.jpg)
+![Test](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/test3.jpg)
 
 Test and demo of telemetry option \#2, indoors with an UV lamp (dimmable
 uncovered halogen lamp):
@@ -583,5 +583,5 @@ uncovered halogen lamp):
  * normal operation: 118 mA
  * during transmission (LoRa/Helium): 138 mA
 
-![Test](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/test4.jpg)
-![Test](https://github.com/dxcfl/uv-monitoring_wio-terminal/blob/main/assets/images/test5.jpg)
+![Test](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/test4.jpg)
+![Test](https://github.com/dxcfl/smart-uv-meter/blob/main/assets/images/test5.jpg)
